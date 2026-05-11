@@ -72,6 +72,7 @@ class _VehiclesListPageState extends State<VehiclesListPage> {
 
                   if (!state.hasVehicles) {
                     return EmptyState(
+                      key: const Key('add_vehicle_empty_state'),
                       icon: Icons.directions_car_outlined,
                       title: 'No tienes vehículos',
                       message:
@@ -117,6 +118,7 @@ class _VehiclesListPageState extends State<VehiclesListPage> {
         builder: (context, state) {
           if (state.hasVehicles) {
             return FloatingActionButton.extended(
+              key: const Key('add_vehicle_fab'),
               onPressed: _navigateToAddVehicle,
               backgroundColor: const Color(0xFF2B3E50),
               icon: const Icon(Icons.add, color: Colors.white),

@@ -134,6 +134,7 @@ class _AddVehiclePageState extends State<AddVehiclePage> {
 
                       // Modelo
                       CustomTextField(
+                        key: const Key('vehicle_model_field'),
                         label: 'Modelo *',
                         controller: _modelController,
                         hint: 'Ej: Corolla, Civic, Hilux',
@@ -154,6 +155,7 @@ class _AddVehiclePageState extends State<AddVehiclePage> {
 
                       // Placa
                       CustomTextField(
+                        key: const Key('vehicle_plate_field'),
                         label: 'Placa *',
                         controller: _licensePlateController,
                         hint: 'Ej: ABC-123',
@@ -212,6 +214,7 @@ class _AddVehiclePageState extends State<AddVehiclePage> {
                       SizedBox(
                         width: double.infinity,
                         child: PrimaryButton(
+                          key: const Key('submit_vehicle_button'),
                           text: 'Registrar Vehículo',
                           onPressed: _isLoading ? null : _submitForm,
                           isLoading: _isLoading,
@@ -291,6 +294,7 @@ class _AddVehiclePageState extends State<AddVehiclePage> {
             border: Border.all(color: const Color(0xFFE5E7EB)),
           ),
           child: DropdownButtonFormField<BrandModel>(
+            key: const Key('vehicle_brand_dropdown'),
             value: _selectedBrand,
             decoration: const InputDecoration(
               prefixIcon: Icon(
@@ -326,6 +330,7 @@ class _AddVehiclePageState extends State<AddVehiclePage> {
         border: Border.all(color: const Color(0xFFE5E7EB)),
       ),
       child: DropdownButtonFormField<int>(
+        key: const Key('vehicle_year_dropdown'),
         value: _selectedYear,
         decoration: const InputDecoration(
           prefixIcon: Icon(

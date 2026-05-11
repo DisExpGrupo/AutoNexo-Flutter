@@ -88,6 +88,7 @@ class _ServiceRequestsListPageState extends State<ServiceRequestsListPage> {
                             ),
                             // Botón para crear solicitud
                             ElevatedButton.icon(
+                              key: const Key('create_request_button'),
                               onPressed: () => _navigateToCreate(context),
                               icon: const Icon(Icons.add, size: 20),
                               label: const Text('Nueva'),

@@ -559,6 +559,7 @@ class OfferDetailPage extends StatelessWidget {
             Expanded(
               flex: 2,
               child: ElevatedButton(
+                key: const Key('offer_accept_button'),
                 onPressed: isProcessing
                     ? null
                     : () => _showAcceptConfirmation(context, offer),
@@ -682,6 +683,7 @@ class OfferDetailPage extends StatelessWidget {
               child: const Text('Cancelar'),
             ),
             ElevatedButton(
+              key: const Key('confirm_accept_offer_button'),
               onPressed: () async {
                 Navigator.pop(dialogContext);
                 final success = await offersCubit.acceptOffer(offer.id);

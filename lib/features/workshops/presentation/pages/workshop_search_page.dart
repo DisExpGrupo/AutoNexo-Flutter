@@ -54,6 +54,7 @@ class _WorkshopSearchPageState extends State<WorkshopSearchPage> {
             tooltip: _showMapView ? 'Ver lista' : 'Ver mapa',
           ),
           IconButton(
+            key: const Key('workshop_filter_button'),
             icon: const Icon(Icons.filter_list),
             onPressed: () => _showFiltersBottomSheet(context),
             tooltip: 'Filtros',
@@ -111,6 +112,7 @@ class _WorkshopSearchPageState extends State<WorkshopSearchPage> {
                     itemBuilder: (context, index) {
                       final workshop = sortedResults[index];
                       return WorkshopCard(
+                        key: Key('workshop_card_$index'),
                         workshop: workshop,
                         onTap: () {
                           Navigator.push(
@@ -306,6 +308,7 @@ class _WorkshopSearchPageState extends State<WorkshopSearchPage> {
                               ),
                               const SizedBox(height: 8),
                               Slider(
+                                key: const Key('workshop_radius_slider'),
                                 value: _selectedRadius.toDouble(),
                                 min: 5,
                                 max: 100,
@@ -355,6 +358,7 @@ class _WorkshopSearchPageState extends State<WorkshopSearchPage> {
                                 child: SizedBox(
                                   width: double.infinity,
                                   child: ElevatedButton(
+                                    key: const Key('workshop_apply_filters_button'),
                                     onPressed: () {
                                       Navigator.pop(context);
                                       cubit.updateSearchRadius(_selectedRadius);

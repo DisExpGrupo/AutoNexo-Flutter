@@ -115,6 +115,7 @@ class _BookingsListPageState extends State<BookingsListPage> {
                       return Padding(
                         padding: const EdgeInsets.only(bottom: 12),
                         child: BookingCard(
+                          key: Key('booking_card_$index'),
                           workshopName: workshopName,
                           vehicleName: vehicleName,
                           scheduledDate: booking.scheduledDate,

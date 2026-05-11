@@ -106,6 +106,7 @@ class _MyOffersPageState extends State<MyOffersPage> {
                           final offersCubit = context.read<OffersCubit>();
 
                           return OfferCard(
+                            key: Key('offer_card_$index'),
                             offer: offer,
                             workshop: workshop,
                             onTap: () =>

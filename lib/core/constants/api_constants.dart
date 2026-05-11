@@ -2,7 +2,7 @@
 class ApiConstants {
   // Configuración de ambiente
   static const bool _isProduction =
-      true; // Cambia a false para desarrollo local
+      false; // Cambia a false para desarrollo local
 
   // URLs por ambiente
   static const String _devBaseUrl = 'http://localhost:8080/api/v1';

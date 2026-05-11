@@ -307,6 +307,7 @@ class _CreateServiceRequestPageState extends State<CreateServiceRequestPage> {
                       : BorderSide.none,
                 ),
                 child: InkWell(
+                  key: const Key('request_custom_option'),
                   onTap: () {
                     setState(() {
                       _isCustomRequest = !_isCustomRequest;
@@ -709,6 +710,7 @@ class _CreateServiceRequestPageState extends State<CreateServiceRequestPage> {
             ),
 
           ElevatedButton.icon(
+            key: const Key('get_location_button'),
             onPressed: _isLoadingLocation ? null : _getCurrentLocation,
             icon: _isLoadingLocation
                 ? const SizedBox(
@@ -812,6 +814,7 @@ class _CreateServiceRequestPageState extends State<CreateServiceRequestPage> {
               ),
             ),
           TextField(
+            key: const Key('request_description_field'),
             controller: _descriptionController,
             maxLines: _isCustomRequest ? 6 : 4,
             maxLength: 1000,
@@ -963,6 +966,7 @@ class _CreateServiceRequestPageState extends State<CreateServiceRequestPage> {
               builder: (context, state) {
                 final isCreating = state.isCreating;
                 return ElevatedButton(
+                  key: Key(_currentStep == 2 ? 'submit_request_button' : 'next_step_button'),
                   onPressed: isCreating || !_canProceed() ? null : _nextStep,
                   style: ElevatedButton.styleFrom(
                     minimumSize: const Size.fromHeight(48),
